@@ -1,12 +1,13 @@
 
 using FastEndpoints;
+using GiraffeMetric.Server.Data;
 
 namespace GiraffeMetric.Server.Features.Endpoints.ENDPOINT_FINAL_NAMESPACE;
-public class ENDPOINT_NAMEEndpoint : Endpoint<ENDPOINT_NAMERequest, ENDPOINT_NAMEResult>
+public class ENDPOINT_NAMEEndpoint(ApplicationDbContext _applicationDbContext) : Endpoint<ENDPOINT_NAMERequest, ENDPOINT_NAMEResult>
 {
     public override void Configure()
     {
-        Post("");
+        Get("ENDPOINT_URI");
         AllowAnonymous();
     }
 

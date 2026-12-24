@@ -1,0 +1,40 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "mekael",
+    "classifications": [
+        "Common",
+        "Code"
+    ],
+    "identity": "GiraffeMetric.PostEndpointTemplate",
+    "name": "Example templates: string extensions",
+    "shortName": "ae_get_endpoint_template",
+    "tags": {
+        "language": "C#",
+        "type": "item"
+    },
+    "symbols": {
+        "EndpointFinalNamespace": {
+            "type": "parameter",
+            "description": "The trailing namespace (login would be Login)",
+            "datatype": "text",
+            "isRequired": true,
+            "replaces": "ENDPOINT_FINAL_NAMESPACE",
+            "fileRename": "ENDPOINT_FINAL_NAMESPACE"
+        },
+        "EndpointName": {
+            "type": "parameter",
+            "description": "The name prefix of the endpoint (Login, Logout, GetCats)",
+            "datatype": "text",
+            "isRequired": true,
+            "replaces": "ENDPOINT_NAME",
+            "fileRename": "ENDPOINT_NAME"
+        },
+        "EndpointURI": {
+            "type": "parameter",
+            "description": "full endpoint uri 'api/cat.php",
+            "datatype": "text",
+            "isRequired": true,
+            "replaces": "ENDPOINT_URI"
+        }
+    }
+}
