@@ -2,6 +2,7 @@ using Coravel;
 using FastEndpoints;
 using GiraffeMetric.Server.Data;
 using GiraffeMetric.Server.Features;
+using GiraffeMetric.Server.Features.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +16,7 @@ Console.Write(ConsoleStartupMessage.StartupBanner);
 Console.Write(ConsoleStartupMessage.StartupMessage);
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRequestDecompression();
 builder.Services.AddFastEndpoints();
 
 
@@ -29,12 +31,28 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
      options.UseSqlite(connectionString);
  }
  );
+
+
+builder.Services.AddDataProtection();
+builder.Services.AddAuthentication();
+
+builder.Services.Configure<IdentityOptions>(options =>
+{
+   options.Password.RequireNonAlphanumeric = false;
+   options.Password.RequireUppercase = false;
+   options.Password.RequireLowercase = false;
+   options.SignIn.RequireConfirmedAccount = false;
+   options.SignIn.RequireConfirmedEmail = false;
+});
+
+
 builder.Services.AddIdentityCore<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
-       .AddEntityFrameworkStores<ApplicationDbContext>();
+       .AddEntityFrameworkStores<ApplicationDbContext>()
+           .AddSignInManager()
+    .AddDefaultTokenProviders(); ;
 
 builder.Services.AddTransient<PasswordHasher<ApplicationUser>>();
-
-builder.Services.AddRequestDecompression();
+builder.Services.AddSingleton<GiraffeMetricServerState>();
 
 builder.Services.AddHttpLogging();
 builder.Services.AddScheduler();
@@ -60,6 +78,8 @@ builder.Services.AddSerilog();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+app.UseRequestDecompression();
+
 app.UseFastEndpoints();
 
 if (app.Environment.IsDevelopment())
@@ -75,7 +95,6 @@ app.UseHttpsRedirection();
 
 
 app.UseRouting();
-app.UseRequestDecompression();
 
 
 
