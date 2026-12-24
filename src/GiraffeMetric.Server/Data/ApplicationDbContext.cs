@@ -29,4 +29,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
         return base.SaveChanges();
     }
 
+    public DbSet<LoginTrackingItem> LoginTrackingItems { get; set; }
+
 }
