@@ -1,0 +1,4 @@
+LIBRARY wtsapi32
+EXPORTS
+    WTSRegisterSessionNotification=ProxyWTSRegisterSessionNotification
+    WTSUnRegisterSessionNotification=ProxyWTSUnRegisterSessionNotification
