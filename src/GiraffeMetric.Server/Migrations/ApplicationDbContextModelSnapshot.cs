@@ -95,6 +95,74 @@ namespace GiraffeMetric.Server.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.Deck", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ApplicationUserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CharacterId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeckName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeckType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalDeckId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("LastModificationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.ToTable("Decks");
+                });
+
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.DeckInventoryItemRelationship", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("DeckId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("InventoryItemId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("LastModificationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeckId");
+
+                    b.HasIndex("InventoryItemId");
+
+                    b.ToTable("DeckInventoryItemRelationships");
+                });
+
             modelBuilder.Entity("GiraffeMetric.Server.Data.World.Friend", b =>
                 {
                     b.Property<Guid>("Id")
@@ -123,6 +191,32 @@ namespace GiraffeMetric.Server.Migrations
                     b.HasIndex("OwningUserId");
 
                     b.ToTable("Friends");
+                });
+
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.InventoryItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ApplicationUserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalItemId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("LastModificationTimestamp")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.ToTable("InventoryItems");
                 });
 
             modelBuilder.Entity("GiraffeMetric.Server.Data.World.LoginTrackingItem", b =>
@@ -286,6 +380,36 @@ namespace GiraffeMetric.Server.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.Deck", b =>
+                {
+                    b.HasOne("GiraffeMetric.Server.Data.World.ApplicationUser", "ApplicationUser")
+                        .WithMany("Decks")
+                        .HasForeignKey("ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+                });
+
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.DeckInventoryItemRelationship", b =>
+                {
+                    b.HasOne("GiraffeMetric.Server.Data.World.Deck", "Deck")
+                        .WithMany("Cards")
+                        .HasForeignKey("DeckId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GiraffeMetric.Server.Data.World.InventoryItem", "InventoryItem")
+                        .WithMany()
+                        .HasForeignKey("InventoryItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Deck");
+
+                    b.Navigation("InventoryItem");
+                });
+
             modelBuilder.Entity("GiraffeMetric.Server.Data.World.Friend", b =>
                 {
                     b.HasOne("GiraffeMetric.Server.Data.World.ApplicationUser", "FriendUser")
@@ -303,6 +427,13 @@ namespace GiraffeMetric.Server.Migrations
                     b.Navigation("FriendUser");
 
                     b.Navigation("OwningUser");
+                });
+
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.InventoryItem", b =>
+                {
+                    b.HasOne("GiraffeMetric.Server.Data.World.ApplicationUser", null)
+                        .WithMany("InventoryItem")
+                        .HasForeignKey("ApplicationUserId");
                 });
 
             modelBuilder.Entity("GiraffeMetric.Server.Data.World.LoginTrackingItem", b =>
@@ -369,9 +500,18 @@ namespace GiraffeMetric.Server.Migrations
 
             modelBuilder.Entity("GiraffeMetric.Server.Data.World.ApplicationUser", b =>
                 {
+                    b.Navigation("Decks");
+
                     b.Navigation("Friends");
 
+                    b.Navigation("InventoryItem");
+
                     b.Navigation("LoginTrackingItems");
+                });
+
+            modelBuilder.Entity("GiraffeMetric.Server.Data.World.Deck", b =>
+                {
+                    b.Navigation("Cards");
                 });
 #pragma warning restore 612, 618
         }

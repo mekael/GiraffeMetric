@@ -30,5 +30,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
 
     public DbSet<LoginTrackingItem> LoginTrackingItems { get; set; }
     public DbSet<Friend> Friends { get; set; }
+    public DbSet<Deck> Decks { get; set; }
+    public DbSet<DeckInventoryItemRelationship> DeckInventoryItemRelationships { get; set; }
+    public DbSet<InventoryItem> InventoryItems { get; set; }
+
+
 
 }
