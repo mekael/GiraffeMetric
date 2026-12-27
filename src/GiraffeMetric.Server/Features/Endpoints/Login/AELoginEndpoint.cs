@@ -93,15 +93,16 @@ public class AELoginEndpoint(ApplicationDbContext _applicationDbContext,
             return;
         }
 
+        giraffeMetricServerState.AddLoggedInUser(user.Id, user.Mongoid, newNonce, ipAddress);
 
 
+        //TODO: store IRC and NRS ip addresses in config so we can pass them in the auth response. 
         await Send.OkAsync(new AELoginResult()
         {
             BuildLabel = "",
             Id = user.Mongoid,
             nonce = newNonce,
-            DisplayName = user.Email
-
+            DisplayName = user.Email,
         });
     }
 
