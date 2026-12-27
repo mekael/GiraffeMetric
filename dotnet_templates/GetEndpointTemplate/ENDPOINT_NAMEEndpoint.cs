@@ -1,6 +1,6 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.ENDPOINT_FINAL_NAMESPACE;
 public class ENDPOINT_NAMEEndpoint(ApplicationDbContext _applicationDbContext) : Endpoint<ENDPOINT_NAMERequest, ENDPOINT_NAMEResult>

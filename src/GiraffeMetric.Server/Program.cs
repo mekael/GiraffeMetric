@@ -1,6 +1,6 @@
 using Coravel;
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 using GiraffeMetric.Server.Features;
 using GiraffeMetric.Server.Features.Shared;
 using Microsoft.AspNetCore.Identity;
