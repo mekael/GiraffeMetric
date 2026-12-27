@@ -1,15 +1,14 @@
 
 using FastEndpoints;
 using GiraffeMetric.Server.Data.World;
-using Microsoft.AspNetCore.Identity;
 using GiraffeMetric.Server.Features.Shared;
-using GiraffeMetric.Server.Data.World;
+using Microsoft.EntityFrameworkCore;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetDecks;
 
-public class GetDecksEndpoint(ApplicationDbContext _applicationDbContext,  GiraffeMetricServerState giraffeMetricServerState) : Endpoint<GetDecksRequest, GetDecksResult>
+public class GetDecksEndpoint(ApplicationDbContext _applicationDbContext, GiraffeMetricServerState giraffeMetricServerState) : Endpoint<GetDecksRequest, GetDecksResult>
 {
-     public override void Configure()
+    public override void Configure()
     {
         Get("api/keystoneGetDecks.php");
         AllowAnonymous();
@@ -17,43 +16,54 @@ public class GetDecksEndpoint(ApplicationDbContext _applicationDbContext,  Giraf
 
     public override async Task HandleAsync(GetDecksRequest req, CancellationToken ct)
     {
-
-
-        // get all the decks, include the associated inventory items. 
-        
-        //TODO: figure out how we want to provide the user login rewards. 
-        await Send.OkAsync( new GetDecksResult()
+        var userId = giraffeMetricServerState.GetUserId(req.AccountId);
+        if (userId == Guid.Empty)
         {
-                success = true,
-                  decks = new List<GetDecksResultDeck>()
-                  {
-                      new GetDecksResultDeck()
-                      {
-                            deckId =  Random.Shared.GetHexString(24),
-                             character = "/Keystone/CardSet/Revenant/Character/RevenantHavocBag",
-                              deckName ="/Keystone/Language/DeckInfo/DECK_REVENANT_STARTER_NAME",
-                               deckType ="DECK_STARTER",
-                                demoCards = [],
-                                 locked =false,
-                                 // this most likely is a list of ids rather than the card names.
-                                 // unsure though. 
-                           cards =["/Keystone/CardSet/Revenant/Card/DesoBuffHighPowerDentistRounds",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPickUpDefiler",
-                                    "/Keystone/CardSet/Generic/Card/BuffRapidReload",
-                                    "/Keystone/CardSet/Revenant/Card/DesoBuffShotgunRange",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPickUpRiptide",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPowerUpInstantBag",
-                                    "/Keystone/CardSet/Revenant/Card/DesoBuffHighPowerDentistRounds",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPickUpDefiler",
-                                    "/Keystone/CardSet/Generic/Card/BuffRapidReload",
-                                    "/Keystone/CardSet/Revenant/Card/DesoBuffShotgunRange",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPickUpRiptide",
-                                    "/Keystone/CardSet/Revenant/Card/DesoPowerUpInstantBag"]
-                      }
-                  }
-                
-        });
-    }
- 
+            await Send.ErrorsAsync(404);
+            return;
+        }
 
+        List<Deck> decks = null;
+
+        try
+        {
+            decks = _applicationDbContext.Decks.AsSplitQuery()
+                                                    .Where(w => w.ApplicationUserId == userId)
+                                                    .Include(i => i.Cards)
+                                                    .ThenInclude(ti => ti.InventoryItem)
+                                                    .ToList();
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "Exception while attempting to get decks for user {UserId}", userId);
+
+            await this.Send.OkAsync(new()
+            {
+                success = false
+            });
+            return;
+        }
+
+
+
+        var deckResults = decks.Select(cat =>
+        {
+            return new GetDecksResultDeck()
+            {
+                character = cat.CharacterId,
+                deckId = cat.ExternalDeckId,
+                deckName = cat.DeckName,
+                deckType = cat.DeckType,
+                cards = cat.Cards.Select(s => s.InventoryItem.ExternalItemId).ToList()
+            };
+        }
+        );
+ 
+        await Send.OkAsync(new GetDecksResult()
+        {
+            success = true,
+            decks =  deckResults
+        }
+        );
+    }
 }

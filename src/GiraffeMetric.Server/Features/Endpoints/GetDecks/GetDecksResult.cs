@@ -6,7 +6,7 @@ namespace GiraffeMetric.Server.Features.Endpoints.GetDecks;
 public class GetDecksResult : SharedEndpointResultEntity
 {
     [JsonPropertyName("decks")]
-    public List<GetDecksResultDeck> decks { get; set; } = new List<GetDecksResultDeck>(){new GetDecksResultDeck()};
+    public IEnumerable<GetDecksResultDeck> decks { get; set; } = new List<GetDecksResultDeck>(){new GetDecksResultDeck()};
 }
 
 
