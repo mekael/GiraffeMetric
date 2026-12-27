@@ -1,9 +1,9 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 using Microsoft.AspNetCore.Identity;
 using GiraffeMetric.Server.Features.Shared;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.Login;
 
@@ -95,12 +95,13 @@ public class AELoginEndpoint(ApplicationDbContext _applicationDbContext,
 
 
 
-        await Send.OkAsync( new AELoginResult()
+        await Send.OkAsync(new AELoginResult()
         {
-             BuildLabel ="",
-              Id = user.Mongoid,
-               nonce = newNonce,
-                
+            BuildLabel = "",
+            Id = user.Mongoid,
+            nonce = newNonce,
+            DisplayName = user.Email
+
         });
     }
 

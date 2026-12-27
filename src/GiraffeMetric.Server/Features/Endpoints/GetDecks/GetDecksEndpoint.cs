@@ -1,9 +1,9 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 using Microsoft.AspNetCore.Identity;
 using GiraffeMetric.Server.Features.Shared;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetDecks;
 
@@ -17,8 +17,10 @@ public class GetDecksEndpoint(ApplicationDbContext _applicationDbContext,  Giraf
 
     public override async Task HandleAsync(GetDecksRequest req, CancellationToken ct)
     {
+
+
+        // get all the decks, include the associated inventory items. 
         
-        this.Logger.LogInformation("sdkjchasdkfjhskjsdhf");
         //TODO: figure out how we want to provide the user login rewards. 
         await Send.OkAsync( new GetDecksResult()
         {
@@ -27,12 +29,14 @@ public class GetDecksEndpoint(ApplicationDbContext _applicationDbContext,  Giraf
                   {
                       new GetDecksResultDeck()
                       {
-                            deckId =  new MongoId(Random.Shared.GetHexString(24)),
+                            deckId =  Random.Shared.GetHexString(24),
                              character = "/Keystone/CardSet/Revenant/Character/RevenantHavocBag",
                               deckName ="/Keystone/Language/DeckInfo/DECK_REVENANT_STARTER_NAME",
                                deckType ="DECK_STARTER",
                                 demoCards = [],
-                                 locked =0,
+                                 locked =false,
+                                 // this most likely is a list of ids rather than the card names.
+                                 // unsure though. 
                            cards =["/Keystone/CardSet/Revenant/Card/DesoBuffHighPowerDentistRounds",
                                     "/Keystone/CardSet/Revenant/Card/DesoPickUpDefiler",
                                     "/Keystone/CardSet/Generic/Card/BuffRapidReload",

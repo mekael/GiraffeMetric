@@ -1,5 +1,4 @@
-namespace GiraffeMetric.Server.Data;
-
+namespace GiraffeMetric.Server.Data.World;
 
   public class LoginTrackingItem : EntityBase
   {

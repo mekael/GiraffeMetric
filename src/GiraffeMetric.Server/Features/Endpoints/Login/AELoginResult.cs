@@ -20,10 +20,10 @@ public class AELoginResult
     public string BuildLabel { get; set; }
 
     [JsonPropertyName("NRS")]
-    public AELoginResultNRS NRS { get; set; } = new();
+    public List<string> NRS { get; set; } = new();
 
     [JsonPropertyName("IRC")]
-    public AELoginResultIRC IRC { get; set; } = new();
+    public List<string> IRC { get; set; } = new();
 
     [JsonPropertyName("SteamId")]
     public string SteamId { get; set; }
@@ -47,12 +47,4 @@ public class AELoginResult
     public string TwitchAuthToken { get; set; }
 }
 
-public class AELoginResultNRS
-{
-    
-}
-
-public class AELoginResultIRC
-{
-    
-}
+ 

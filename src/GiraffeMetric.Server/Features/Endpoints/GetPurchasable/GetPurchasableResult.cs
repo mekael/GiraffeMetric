@@ -24,7 +24,7 @@ public class GetPurchasableResultItem
     public string TypeId { get; set; }
 
     [JsonPropertyName("ConcreteType")]
-    public string ConcreteType { get; set; }
+    public string ConcreteType { get; set; } // the parent of the resource. 
 
     [JsonPropertyName("Resource")]
     public string Resource { get; set; }

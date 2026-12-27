@@ -1,6 +1,6 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetPurchasable;
 public class GetPurchasableEndpoint(ApplicationDbContext _applicationDbContext) : Endpoint<GetPurchasableRequest, GetPurchasableResult>
@@ -27,7 +27,7 @@ public class GetPurchasableEndpoint(ApplicationDbContext _applicationDbContext) 
                                 Name ="/Keystone/Language/Characters/BristleSapShield",
                                  GameCredits =111,
                                   DiscountGameCredits =99,
-                                   TypeId ="/Keystone/CardSet/Bristle/Character/BristleSapShield"
+                                   TypeId =""
                          }
                      }
            

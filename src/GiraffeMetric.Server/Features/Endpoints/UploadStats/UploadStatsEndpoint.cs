@@ -1,9 +1,9 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 using Microsoft.AspNetCore.Identity;
 using GiraffeMetric.Server.Features.Shared;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.Login;
 

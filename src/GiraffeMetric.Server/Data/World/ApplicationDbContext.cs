@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 
-namespace GiraffeMetric.Server.Data;
-
+namespace GiraffeMetric.Server.Data.World;
 public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
@@ -30,5 +29,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     }
 
     public DbSet<LoginTrackingItem> LoginTrackingItems { get; set; }
+    public DbSet<Friend> Friends { get; set; }
 
 }

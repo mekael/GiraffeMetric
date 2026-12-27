@@ -1,6 +1,6 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetNews;
 public class GetNewsEndpoint(ApplicationDbContext _applicationDbContext) : Endpoint<GetNewsRequest, GetNewsResult>

@@ -1,6 +1,6 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data;
+using GiraffeMetric.Server.Data.World;
 using GiraffeMetric.Server.Features.Shared;
 
 namespace GiraffeMetric.Server.Features.Endpoints.FindSessions;
