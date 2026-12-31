@@ -1,9 +1,10 @@
 
 using FastEndpoints;
-using GiraffeMetric.Server.Data.World;
+using GiraffeMetric.Server.Features.Managers;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetPurchasable;
-public class GetPurchasableEndpoint(ApplicationDbContext _applicationDbContext) : Endpoint<GetPurchasableRequest, GetPurchasableResult>
+
+public class GetPurchasableEndpoint(PurchaeableItemManager purchaeableItemManager, ILogger<GetPurchasableEndpoint> logger) : Endpoint<GetPurchasableRequest, GetPurchasableResult>
 {
     public override void Configure()
     {
@@ -13,24 +14,15 @@ public class GetPurchasableEndpoint(ApplicationDbContext _applicationDbContext) 
 
     public override async Task HandleAsync(GetPurchasableRequest req, CancellationToken ct)
     {
-
-        // this seems to work, need to figure out the concrete type and typeid differences?
+        logger.LogInformation("Processing accountId {AccoundId} request for all purchaseable items", req.AccountId);
+    
+        //TODO: determine whether or not we need to filter the purchaseable list based on what the user already has or if that's done client side. 
+        
         await Send.OkAsync(new()
         {
-                success= true,
-                     output = new List<GetPurchasableResultItem>()
-                     {
-                         new GetPurchasableResultItem()
-                         {
-                              ConcreteType ="/Keystone/CardSet/Bristle/Character/BristleSapShield",
-                               Resource ="/Keystone/Skus/Champions/MarketChampionBristleSapWall",
-                                Name ="/Keystone/Language/Characters/BristleSapShield",
-                                 GameCredits =111,
-                                  DiscountGameCredits =99,
-                                   TypeId =""
-                         }
-                     }
-           
+            success = true,
+            output = purchaeableItemManager.GetAllPurchaseable()
+
         });
     }
 }

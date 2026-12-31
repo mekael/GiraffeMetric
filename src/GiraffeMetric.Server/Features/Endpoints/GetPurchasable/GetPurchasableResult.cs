@@ -1,6 +1,7 @@
 
 
 using System.Text.Json.Serialization;
+using GiraffeMetric.Server.Data.Game;
 
 namespace GiraffeMetric.Server.Features.Endpoints.GetPurchasable;
 
@@ -11,7 +12,7 @@ public class GetPurchasableResult
     public bool success { get; set; }
 
     [JsonPropertyName("output")]
-    public List<GetPurchasableResultItem> output { get; set; } = new List<GetPurchasableResultItem>();
+    public List<PurchaseableItemDefinition> output { get; set; } = new List<PurchaseableItemDefinition>();
 
 }
 
@@ -24,7 +25,7 @@ public class GetPurchasableResultItem
     public string TypeId { get; set; }
 
     [JsonPropertyName("ConcreteType")]
-    public string ConcreteType { get; set; } // the parent of the resource. 
+    public string ConcreteType { get; set; }  
 
     [JsonPropertyName("Resource")]
     public string Resource { get; set; }
